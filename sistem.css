@@ -1,0 +1,37 @@
+/* Rafta tasarım sistemi.
+   1. Boşluk, yükseklik, yazı boyu, satır aralığı, köşe: 4'ün katı. Tek istisna 2px çizgi.
+   2. Boşluk, öğelerin ilişkisine göre seçilir: içerideki her zaman dışarıdakinden küçük. */
+@font-face{font-family:Gabarito;src:url(img/gabarito-latin.woff2);font-weight:400 900;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC}
+@font-face{font-family:Gabarito;src:url(img/gabarito-latin-ext.woff2);font-weight:400 900;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1EFF}
+:root{
+--part:4px;   /* aynı öğenin parçaları: ad ve altındaki satır */
+--near:8px;   /* kardeşler: etiketler, düğmeler */
+--item:12px;  /* simge ve adı, satırın içi */
+--group:16px; /* aynı gruptaki kartlar */
+--card:24px;  /* kartın içi, telefon kenarı */
+--block:32px; /* başlık ve içeriği */
+--apart:48px; /* ayrı bloklar */
+--page:64px;  /* sayfa kenarı */
+--section:128px; /* bölümler */
+--r1:8px;--r2:16px;--r3:24px;--hap:56px;
+--mavi:#2e1bae;--sari:#fdd000;--kirmizi:#f94927;--yesil:#6b9a2f;--gok:#7ab8fc;--krem:#fde6c8;--kagit:#fffaf3;--murekkep:#171716;--soluk:#665f55;--tahta:#eda85c;
+--ease:cubic-bezier(.22,1,.36,1)}
+@media(max-width:820px){:root{--page:24px;--section:64px}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:450 16px/24px Gabarito,ui-rounded,system-ui,sans-serif;color:var(--murekkep);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}ul,ol{list-style:none}h1,h2,h3{font-weight:650;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit}img{display:block;max-width:100%;height:auto}button,input{font:inherit;color:inherit;margin:0}button{cursor:pointer;padding:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--near);height:56px;padding:0 var(--card);border:0;border-radius:var(--hap);background:var(--murekkep);color:#fff;font-weight:650;white-space:nowrap;text-decoration:none;transition:scale .2s var(--ease)}
+.btn:active{scale:.96}.btn.s{background:var(--sari);color:var(--murekkep)}.btn.b{background:#fff;color:var(--murekkep)}
+.tag{font-style:normal;display:inline-block;padding:var(--part) var(--item);border-radius:var(--block);font-weight:600;background:#e0dcff;color:#2e1bae}.tag.r{background:#fde0d0;color:#a03018}.tag.z{background:#e2ecd2;color:#3c5a15}.tag.y{background:#ffe9ad;color:#664800}
+.bk{position:relative;display:block;aspect-ratio:2/3;border-radius:var(--r1);overflow:hidden;container-type:inline-size;border:2px solid var(--murekkep)}
+.bk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* kapak yazısı kapağın genişliğine göre basamak atlar */
+.bk span{position:absolute;inset:var(--near) var(--part) auto var(--near);font-weight:700;font-size:12px;line-height:12px;letter-spacing:-.03em;color:var(--c)}.bk small{display:none;font-weight:550;letter-spacing:0;margin-top:var(--part);font-size:12px;line-height:12px}
+@container (min-width:104px){.bk span{font-size:16px;line-height:16px}.bk small{display:block}}
+@container (min-width:144px){.bk span{inset:var(--item) var(--part) auto var(--item);font-size:20px;line-height:20px}.bk.uzun span{font-size:16px;line-height:16px}}
+@container (min-width:168px){.bk span{font-size:24px;line-height:24px}.bk.uzun span{font-size:20px;line-height:20px}.bk small{margin-top:var(--near)}}
+@container (min-width:240px){.bk span{inset:var(--group) var(--near) auto var(--group);font-size:32px;line-height:32px}.bk.uzun span{font-size:28px;line-height:28px}.bk small{font-size:16px;line-height:16px}}
+.kedi{display:block;background:url(img/kedi-otur.webp) 50% 100%/contain no-repeat;aspect-ratio:278/428}.kedi.mutlu{background-image:url(img/kedi-mutlu.webp)}
+:focus-visible{outline:4px solid var(--mavi);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*){transition:none!important;animation:none!important;scroll-behavior:auto!important}}

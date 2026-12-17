@@ -1,0 +1,36 @@
+:root {
+  --color-blue: #2e1bae;
+  --color-yellow: #fdd000;
+  --color-red: #f94927;
+  --color-sky: #7ab8fc;
+  --color-green: #6b9a2f;
+  --color-cream: #fde6c8;
+  --color-paper: #fffaf3;
+  --color-wood: #eda85c;
+  --color-ink: #171716;
+  --color-muted: #665f55;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-128: 128px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-full: 56px;
+  --text-display: 700 112px/104px Gabarito, sans-serif;
+  --tracking-display: -0.045em;
+  --text-heading: 650 64px/64px Gabarito, sans-serif;
+  --tracking-heading: -0.025em;
+  --text-title: 650 28px/32px Gabarito, sans-serif;
+  --tracking-title: -0.025em;
+  --text-body: 450 20px/28px Gabarito, sans-serif;
+  --tracking-body: 0em;
+  --text-small: 450 16px/20px Gabarito, sans-serif;
+  --tracking-small: 0em;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
